@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f4ed"><meta name="description" content="Plan work shifts with local heat-risk forecasts and crew-aware guidance."><title>HeatSafe Planner</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#" aria-label="HeatSafe home"><span class="brand-mark">H</span><span>heatsafe</span><span class="brand-light">CLIMATE WORKFORCE</span></a><span class="top-note"><i></i> Crew planning workspace</span></header>
+  <main>
+    <section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="hero-spark"></span> FIELD CONDITIONS <span>/</span> 7 DAY OUTLOOK</div><h1>Plan for the heat.<br><em>Protect the shift.</em></h1><p>Local conditions, crew-aware guidance, and a clearer view of the week ahead.</p></div><div class="hero-aside"><span>WORKFORCE<br>RESILIENCE</span><b>HS<span>↗</span></b></div></section>
+    <div class="layout">
+      <aside class="controls panel">
+        <div class="section-kicker">01 / PLAN SETUP</div><h2>Build a plan</h2>
+        <form id="search-form"><label for="location-search">Work location</label><div class="search-row"><input id="location-search" type="search" placeholder="Search city or place" autocomplete="off"><button aria-label="Search locations">↗</button></div><div id="search-status" class="hint">Try a city name, or use the offline Dhaka demo.</div><div id="location-results" class="results"></div></form>
+        <button id="dhaka-demo" class="demo-button"><span>◎</span><span><b>Load Dhaka demo</b><small>Available offline · fictional forecast</small></span><span class="arrow">↗</span></button>
+        <div class="divider"></div>
+        <div class="section-kicker">02 / CREW CONDITIONS</div>
+        <label for="date-select">Planning date</label><select id="date-select"></select>
+        <label for="workload">Work intensity</label><select id="workload"><option value="light">Light — easy tasks</option><option value="moderate">Moderate — steady effort</option><option value="heavy" selected>Heavy — high effort</option></select>
+        <label for="acclimatisation">Heat acclimatisation</label><select id="acclimatisation"><option value="acclimatised" selected>Acclimatised crew</option><option value="unacclimatised">Not yet acclimatised</option></select>
+        <div class="divider"></div><div class="section-kicker">03 / SHIFT COMPARISON</div>
+        <div class="shift-toggle"><button data-shift="baseline" class="active">Baseline <small>11:00–16:00</small></button><button data-shift="earlier">Earlier <small>06:00–11:00</small></button></div>
+      </aside>
+      <section class="content">
+        <div id="state-banner" class="state-banner hidden"></div>
+        <div class="summary-head"><div><div class="section-kicker">YOUR PLAN <span class="source-pill"><i></i><span id="source-label">Demo data</span></span></div><h2 id="location-title">Dhaka, Bangladesh</h2><p id="location-meta">23.81°N, 90.41°E <span>·</span> Local time · Asia/Dhaka</p></div><button id="print-button" class="print-button"><span class="print-icon">↗</span> <span>Print briefing</span></button></div>
+        <div id="alert-card" class="alert-card"><div class="alert-icon">!</div><div><b>High heat window</b><p id="alert-text"></p><small>Estimated WBGT (°C)</small></div><span class="alert-tag">PLAN AHEAD</span></div>
+        <section class="map-card panel">
+          <div class="map-heading"><div><div class="section-kicker">REGIONAL HEAT OUTLOOK <span class="live-dot"></span></div><h3>Heat-risk map</h3><p id="map-caption">Daily peak · selected date · local forecast</p></div><div class="map-actions"><span id="map-point-count" class="map-point-count">Loading area</span><button id="map-reset" class="map-control" title="Return to selected location" aria-label="Return map to selected location">⌖</button><button id="map-zoom-out" class="map-control" title="Zoom out" aria-label="Zoom out">−</button><button id="map-zoom-in" class="map-control" title="Zoom in" aria-label="Zoom in">+</button></div></div>
+          <div id="heat-map" class="heat-map" role="region" aria-label="Interactive geographic heat-risk map">
+            <div id="map-tiles" class="map-tiles" aria-hidden="true"></div><div id="map-points" class="map-points"></div>
+            <div id="map-loading" class="map-loading"><span class="spinner"></span><span>Loading regional conditions…</span></div>
+            <div id="map-message" class="map-message hidden"></div>
+            <div class="map-overlay"><span class="map-coordinate" id="map-center-coordinate">23.81°N · 90.41°E</span><span class="map-layers">MODEL FORECAST</span></div>
+            <a class="map-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>
+          </div>
+          <div class="map-legend"><span><i class="risk-low"></i>Lower</span><span><i class="risk-mid"></i>Elevated</span><span><i class="risk-high"></i>High</span><span><i class="risk-extreme"></i>Extreme</span><span id="map-data-source">Forecast model · estimated</span></div>
+          <div id="map-detail" class="map-detail" aria-live="polite"><span class="detail-pin"></span><span id="map-detail-text">Select a forecast point to inspect its local heat estimate.</span></div>
+        </section>
+        <section class="panel timeline-panel"><div class="timeline-title"><div><div class="section-kicker">SEVEN DAY HEAT-RISK TIMELINE</div><h3>Plan the week</h3></div><div class="legend"><span><i class="green"></i>Green</span><span><i class="yellow"></i>Yellow</span><span><i class="orange"></i>Orange</span><span><i class="red"></i>Red</span><span><i class="black"></i>Black</span></div></div><div id="week-strip" class="week-strip" aria-label="Select a planning date from the seven-day forecast"></div><div class="chart-wrap"><div class="y-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div><div id="timeline" class="timeline" aria-label="Seven-day hourly heat risk timeline"></div></div><div id="day-labels" class="day-labels"></div><div class="timeline-foot"><span>Cell color shows risk band · Estimated WBGT (°C)</span><span>Hover or focus a cell for local hour details</span></div></section>
+        <div class="lower-grid"><section class="panel shift-card"><div class="section-kicker">SELECTED SHIFT · <span id="selected-shift-label">BASELINE</span></div><div class="shift-metric"><b id="high-risk-count">—</b><span>high-risk hours<br>within shift</span></div><div id="guidance" class="guidance"></div><div id="incomplete" class="incomplete hidden">Shift estimate incomplete because required forecast hours are unavailable.</div><div class="compare-row"><span>Baseline <b id="baseline-count">—</b></span><span>Earlier <b id="earlier-count">—</b></span></div></section><section class="panel note-card"><div class="section-kicker">HOW TO READ THIS PLAN</div><h3>Use the forecast as a guide.</h3><p id="source-note">Demo data · fictional Dhaka forecast for product demonstration.</p><p class="disclaimer">Estimated WBGT, not a calibrated instrument reading — for planning, not live safety-critical decisions.</p></section></div>
+      </section>
+    </div>
+    <footer>HEATSAFE PLANNER <span>Prepared for safer work planning</span></footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body></html>
