@@ -63,7 +63,7 @@ export class HeatMapView {
     this.tileErrorCount = 0;
     this.lastTileKey = "";
     this.bindInteractions();
-    this.resizeObserver = new ResizeObserver(() => this.renderTiles());
+    this.resizeObserver = new ResizeObserver(() => { this.renderTiles(); this.renderPoints(); });
     this.resizeObserver.observe(element);
   }
 
@@ -72,6 +72,7 @@ export class HeatMapView {
     this.locationCenter = {...this.center};
     if (reset) this.zoom = 10;
     this.lastTileKey = "";
+    this.tileErrorCount = 0;
     this.renderTiles();
     this.renderPoints();
   }
@@ -133,28 +134,43 @@ export class HeatMapView {
     const originX = centerPixel.x - width / 2, originY = centerPixel.y - height / 2;
     const firstX = Math.floor(originX / 256), lastX = Math.floor((originX + width) / 256);
     const firstY = Math.floor(originY / 256), lastY = Math.floor((originY + height) / 256);
-    const key = `${this.zoom}:${firstX}:${firstY}:${lastX}:${lastY}:${Math.round(originX)}:${Math.round(originY)}`;
-    if (key === this.lastTileKey) return;
+    const key = `${this.zoom}:${firstX}:${firstY}:${lastX}:${lastY}`;
+    if (key === this.lastTileKey) {
+      // Keep panning smooth without clearing the layer or requesting tiles
+      // again for every pointer event.
+      for (const tile of this.tilesElement.children) {
+        tile.style.left = `${Number(tile.dataset.worldX) * 256 - originX}px`;
+        tile.style.top = `${Number(tile.dataset.worldY) * 256 - originY}px`;
+      }
+      return;
+    }
     this.lastTileKey = key;
-    this.tilesElement.replaceChildren();
+    const visibleTiles = [];
     const worldTiles = 2 ** this.zoom;
     for (let x = firstX; x <= lastX; x++) {
       for (let y = firstY; y <= lastY; y++) {
         if (y < 0 || y >= worldTiles) continue;
         const wrappedX = ((x % worldTiles) + worldTiles) % worldTiles;
-        const tile = document.createElement("img");
-        tile.className = "map-tile"; tile.alt = ""; tile.draggable = false;
+        const tileKey = `${this.zoom}/${wrappedX}/${y}`;
+        let tile = this.tileImages.get(tileKey);
+        if (!tile) {
+          tile = document.createElement("img");
+          tile.className = "map-tile"; tile.alt = ""; tile.draggable = false;
+          tile.addEventListener("error", () => {
+            this.tileErrorCount++;
+            if (this.tileErrorCount >= 4) setMapMessage("Basemap tiles are offline. Forecast points remain available on the coordinate map.");
+          });
+          tile.src = `https://tile.openstreetmap.org/${this.zoom}/${wrappedX}/${y}.png`;
+          this.tileImages.set(tileKey, tile);
+        }
+        tile.dataset.tileKey = tileKey;
+        tile.dataset.worldX = String(x); tile.dataset.worldY = String(y);
         tile.style.left = `${x * 256 - originX}px`; tile.style.top = `${y * 256 - originY}px`;
-        tile.src = `https://tile.openstreetmap.org/${this.zoom}/${wrappedX}/${y}.png`;
-        tile.addEventListener("error", () => {
-          this.tileErrorCount++;
-          if (this.tileErrorCount >= 4) {
-            setMapMessage("Basemap tiles are offline. Forecast points remain available on the coordinate map.");
-          }
-        });
-        this.tilesElement.append(tile);
+        visibleTiles.push(tile);
       }
     }
+    this.tilesElement.replaceChildren(...visibleTiles);
+    this.tileImages = new Map(visibleTiles.map(tile => [tile.dataset.tileKey, tile]));
   }
 
   renderPoints() {
@@ -175,6 +191,7 @@ export class HeatMapView {
       if (point.selected) marker.classList.add("selected");
       marker.style.left = `${x}px`; marker.style.top = `${y}px`;
       marker.style.setProperty("--point-color", RISK_COLORS[point.riskBand] || RISK_COLORS.unavailable);
+      marker.dataset.pointKey = point.key;
       marker.title = `${point.label}: ${point.estimatedWbgt_C == null ? "estimate unavailable" : `Estimated WBGT ${point.estimatedWbgt_C.toFixed(1)} °C`} · ${point.riskBand}`;
       marker.setAttribute("aria-label", marker.title);
       marker.addEventListener("click", event => { event.stopPropagation(); this.onSelect(point, marker); });
