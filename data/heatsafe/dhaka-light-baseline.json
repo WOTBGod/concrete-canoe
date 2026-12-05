@@ -1,0 +1,877 @@
+{
+  "location": {
+    "label": "Dhaka, Bangladesh",
+    "latitude_deg": 23.81,
+    "longitude_deg": 90.41,
+    "timeZone": "Asia/Dhaka"
+  },
+  "source": "demo",
+  "dateLocal": "2026-07-14",
+  "workload": "light",
+  "acclimatisation": "acclimatised",
+  "selectedShift": "baseline",
+  "hours": [
+    {
+      "timeLocal": "2026-07-13T00:00",
+      "estimatedWbgt_C": 23.5,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-13T01:00",
+      "estimatedWbgt_C": 23.5,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-13T02:00",
+      "estimatedWbgt_C": 23.3,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-13T03:00",
+      "estimatedWbgt_C": 23.1,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-13T04:00",
+      "estimatedWbgt_C": 22.9,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-13T05:00",
+      "estimatedWbgt_C": 23.0,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-13T06:00",
+      "estimatedWbgt_C": 23.5,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-13T07:00",
+      "estimatedWbgt_C": 24.2,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-13T08:00",
+      "estimatedWbgt_C": 25.0,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-13T09:00",
+      "estimatedWbgt_C": 25.9,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-13T10:00",
+      "estimatedWbgt_C": 26.9,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-13T11:00",
+      "estimatedWbgt_C": 28.0,
+      "riskBand": "orange"
+    },
+    {
+      "timeLocal": "2026-07-13T12:00",
+      "estimatedWbgt_C": 29.0,
+      "riskBand": "orange"
+    },
+    {
+      "timeLocal": "2026-07-13T13:00",
+      "estimatedWbgt_C": 30.5,
+      "riskBand": "red"
+    },
+    {
+      "timeLocal": "2026-07-13T14:00",
+      "estimatedWbgt_C": 31.0,
+      "riskBand": "red"
+    },
+    {
+      "timeLocal": "2026-07-13T15:00",
+      "estimatedWbgt_C": 30.7,
+      "riskBand": "red"
+    },
+    {
+      "timeLocal": "2026-07-13T16:00",
+      "estimatedWbgt_C": 29.5,
+      "riskBand": "orange"
+    },
+    {
+      "timeLocal": "2026-07-13T17:00",
+      "estimatedWbgt_C": 28.3,
+      "riskBand": "orange"
+    },
+    {
+      "timeLocal": "2026-07-13T18:00",
+      "estimatedWbgt_C": 27.0,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-13T19:00",
+      "estimatedWbgt_C": 26.0,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-13T20:00",
+      "estimatedWbgt_C": 25.5,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-13T21:00",
+      "estimatedWbgt_C": 25.0,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-13T22:00",
+      "estimatedWbgt_C": 24.5,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-13T23:00",
+      "estimatedWbgt_C": 24.0,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-14T00:00",
+      "estimatedWbgt_C": 24,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-14T01:00",
+      "estimatedWbgt_C": 24,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-14T02:00",
+      "estimatedWbgt_C": 23.8,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-14T03:00",
+      "estimatedWbgt_C": 23.6,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-14T04:00",
+      "estimatedWbgt_C": 23.4,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-14T05:00",
+      "estimatedWbgt_C": 23.5,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-14T06:00",
+      "estimatedWbgt_C": 24,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-14T07:00",
+      "estimatedWbgt_C": 24.7,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-14T08:00",
+      "estimatedWbgt_C": 25.5,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-14T09:00",
+      "estimatedWbgt_C": 26.4,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-14T10:00",
+      "estimatedWbgt_C": 27.4,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-14T11:00",
+      "estimatedWbgt_C": 28.5,
+      "riskBand": "orange"
+    },
+    {
+      "timeLocal": "2026-07-14T12:00",
+      "estimatedWbgt_C": 29.5,
+      "riskBand": "orange"
+    },
+    {
+      "timeLocal": "2026-07-14T13:00",
+      "estimatedWbgt_C": 31,
+      "riskBand": "red"
+    },
+    {
+      "timeLocal": "2026-07-14T14:00",
+      "estimatedWbgt_C": 31.5,
+      "riskBand": "red"
+    },
+    {
+      "timeLocal": "2026-07-14T15:00",
+      "estimatedWbgt_C": 31.2,
+      "riskBand": "red"
+    },
+    {
+      "timeLocal": "2026-07-14T16:00",
+      "estimatedWbgt_C": 30,
+      "riskBand": "red"
+    },
+    {
+      "timeLocal": "2026-07-14T17:00",
+      "estimatedWbgt_C": 28.8,
+      "riskBand": "orange"
+    },
+    {
+      "timeLocal": "2026-07-14T18:00",
+      "estimatedWbgt_C": 27.5,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-14T19:00",
+      "estimatedWbgt_C": 26.5,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-14T20:00",
+      "estimatedWbgt_C": 26,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-14T21:00",
+      "estimatedWbgt_C": 25.5,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-14T22:00",
+      "estimatedWbgt_C": 25,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-14T23:00",
+      "estimatedWbgt_C": 24.5,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-15T00:00",
+      "estimatedWbgt_C": 24.4,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-15T01:00",
+      "estimatedWbgt_C": 24.4,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-15T02:00",
+      "estimatedWbgt_C": 24.2,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-15T03:00",
+      "estimatedWbgt_C": 24.0,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-15T04:00",
+      "estimatedWbgt_C": 23.8,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-15T05:00",
+      "estimatedWbgt_C": 23.9,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-15T06:00",
+      "estimatedWbgt_C": 24.4,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-15T07:00",
+      "estimatedWbgt_C": 25.1,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-15T08:00",
+      "estimatedWbgt_C": 25.9,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-15T09:00",
+      "estimatedWbgt_C": 26.8,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-15T10:00",
+      "estimatedWbgt_C": 27.8,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-15T11:00",
+      "estimatedWbgt_C": 28.9,
+      "riskBand": "orange"
+    },
+    {
+      "timeLocal": "2026-07-15T12:00",
+      "estimatedWbgt_C": 29.9,
+      "riskBand": "orange"
+    },
+    {
+      "timeLocal": "2026-07-15T13:00",
+      "estimatedWbgt_C": 31.4,
+      "riskBand": "red"
+    },
+    {
+      "timeLocal": "2026-07-15T14:00",
+      "estimatedWbgt_C": 31.9,
+      "riskBand": "red"
+    },
+    {
+      "timeLocal": "2026-07-15T15:00",
+      "estimatedWbgt_C": 31.6,
+      "riskBand": "red"
+    },
+    {
+      "timeLocal": "2026-07-15T16:00",
+      "estimatedWbgt_C": 30.4,
+      "riskBand": "red"
+    },
+    {
+      "timeLocal": "2026-07-15T17:00",
+      "estimatedWbgt_C": 29.2,
+      "riskBand": "orange"
+    },
+    {
+      "timeLocal": "2026-07-15T18:00",
+      "estimatedWbgt_C": 27.9,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-15T19:00",
+      "estimatedWbgt_C": 26.9,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-15T20:00",
+      "estimatedWbgt_C": 26.4,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-15T21:00",
+      "estimatedWbgt_C": 25.9,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-15T22:00",
+      "estimatedWbgt_C": 25.4,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-15T23:00",
+      "estimatedWbgt_C": 24.9,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-16T00:00",
+      "estimatedWbgt_C": 24.7,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-16T01:00",
+      "estimatedWbgt_C": 24.7,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-16T02:00",
+      "estimatedWbgt_C": 24.5,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-16T03:00",
+      "estimatedWbgt_C": 24.3,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-16T04:00",
+      "estimatedWbgt_C": 24.1,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-16T05:00",
+      "estimatedWbgt_C": 24.2,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-16T06:00",
+      "estimatedWbgt_C": 24.7,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-16T07:00",
+      "estimatedWbgt_C": 25.4,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-16T08:00",
+      "estimatedWbgt_C": 26.2,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-16T09:00",
+      "estimatedWbgt_C": 27.1,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-16T10:00",
+      "estimatedWbgt_C": 28.1,
+      "riskBand": "orange"
+    },
+    {
+      "timeLocal": "2026-07-16T11:00",
+      "estimatedWbgt_C": 29.2,
+      "riskBand": "orange"
+    },
+    {
+      "timeLocal": "2026-07-16T12:00",
+      "estimatedWbgt_C": 30.2,
+      "riskBand": "red"
+    },
+    {
+      "timeLocal": "2026-07-16T13:00",
+      "estimatedWbgt_C": 31.7,
+      "riskBand": "red"
+    },
+    {
+      "timeLocal": "2026-07-16T14:00",
+      "estimatedWbgt_C": 32.2,
+      "riskBand": "black"
+    },
+    {
+      "timeLocal": "2026-07-16T15:00",
+      "estimatedWbgt_C": 31.9,
+      "riskBand": "red"
+    },
+    {
+      "timeLocal": "2026-07-16T16:00",
+      "estimatedWbgt_C": 30.7,
+      "riskBand": "red"
+    },
+    {
+      "timeLocal": "2026-07-16T17:00",
+      "estimatedWbgt_C": 29.5,
+      "riskBand": "orange"
+    },
+    {
+      "timeLocal": "2026-07-16T18:00",
+      "estimatedWbgt_C": 28.2,
+      "riskBand": "orange"
+    },
+    {
+      "timeLocal": "2026-07-16T19:00",
+      "estimatedWbgt_C": 27.2,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-16T20:00",
+      "estimatedWbgt_C": 26.7,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-16T21:00",
+      "estimatedWbgt_C": 26.2,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-16T22:00",
+      "estimatedWbgt_C": 25.7,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-16T23:00",
+      "estimatedWbgt_C": 25.2,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-17T00:00",
+      "estimatedWbgt_C": 24.2,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-17T01:00",
+      "estimatedWbgt_C": 24.2,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-17T02:00",
+      "estimatedWbgt_C": 24.0,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-17T03:00",
+      "estimatedWbgt_C": 23.8,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-17T04:00",
+      "estimatedWbgt_C": 23.6,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-17T05:00",
+      "estimatedWbgt_C": 23.7,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-17T06:00",
+      "estimatedWbgt_C": 24.2,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-17T07:00",
+      "estimatedWbgt_C": 24.9,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-17T08:00",
+      "estimatedWbgt_C": 25.7,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-17T09:00",
+      "estimatedWbgt_C": 26.6,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-17T10:00",
+      "estimatedWbgt_C": 27.6,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-17T11:00",
+      "estimatedWbgt_C": 28.7,
+      "riskBand": "orange"
+    },
+    {
+      "timeLocal": "2026-07-17T12:00",
+      "estimatedWbgt_C": 29.7,
+      "riskBand": "orange"
+    },
+    {
+      "timeLocal": "2026-07-17T13:00",
+      "estimatedWbgt_C": 31.2,
+      "riskBand": "red"
+    },
+    {
+      "timeLocal": "2026-07-17T14:00",
+      "estimatedWbgt_C": 31.7,
+      "riskBand": "red"
+    },
+    {
+      "timeLocal": "2026-07-17T15:00",
+      "estimatedWbgt_C": 31.4,
+      "riskBand": "red"
+    },
+    {
+      "timeLocal": "2026-07-17T16:00",
+      "estimatedWbgt_C": 30.2,
+      "riskBand": "red"
+    },
+    {
+      "timeLocal": "2026-07-17T17:00",
+      "estimatedWbgt_C": 29.0,
+      "riskBand": "orange"
+    },
+    {
+      "timeLocal": "2026-07-17T18:00",
+      "estimatedWbgt_C": 27.7,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-17T19:00",
+      "estimatedWbgt_C": 26.7,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-17T20:00",
+      "estimatedWbgt_C": 26.2,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-17T21:00",
+      "estimatedWbgt_C": 25.7,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-17T22:00",
+      "estimatedWbgt_C": 25.2,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-17T23:00",
+      "estimatedWbgt_C": 24.7,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-18T00:00",
+      "estimatedWbgt_C": 23.4,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-18T01:00",
+      "estimatedWbgt_C": 23.4,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-18T02:00",
+      "estimatedWbgt_C": 23.2,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-18T03:00",
+      "estimatedWbgt_C": 23.0,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-18T04:00",
+      "estimatedWbgt_C": 22.8,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-18T05:00",
+      "estimatedWbgt_C": 22.9,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-18T06:00",
+      "estimatedWbgt_C": 23.4,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-18T07:00",
+      "estimatedWbgt_C": 24.1,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-18T08:00",
+      "estimatedWbgt_C": 24.9,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-18T09:00",
+      "estimatedWbgt_C": 25.8,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-18T10:00",
+      "estimatedWbgt_C": 26.8,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-18T11:00",
+      "estimatedWbgt_C": 27.9,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-18T12:00",
+      "estimatedWbgt_C": 28.9,
+      "riskBand": "orange"
+    },
+    {
+      "timeLocal": "2026-07-18T13:00",
+      "estimatedWbgt_C": 30.4,
+      "riskBand": "red"
+    },
+    {
+      "timeLocal": "2026-07-18T14:00",
+      "estimatedWbgt_C": 30.9,
+      "riskBand": "red"
+    },
+    {
+      "timeLocal": "2026-07-18T15:00",
+      "estimatedWbgt_C": 30.6,
+      "riskBand": "red"
+    },
+    {
+      "timeLocal": "2026-07-18T16:00",
+      "estimatedWbgt_C": 29.4,
+      "riskBand": "orange"
+    },
+    {
+      "timeLocal": "2026-07-18T17:00",
+      "estimatedWbgt_C": 28.2,
+      "riskBand": "orange"
+    },
+    {
+      "timeLocal": "2026-07-18T18:00",
+      "estimatedWbgt_C": 26.9,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-18T19:00",
+      "estimatedWbgt_C": 25.9,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-18T20:00",
+      "estimatedWbgt_C": 25.4,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-18T21:00",
+      "estimatedWbgt_C": 24.9,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-18T22:00",
+      "estimatedWbgt_C": 24.4,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-18T23:00",
+      "estimatedWbgt_C": 23.9,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-19T00:00",
+      "estimatedWbgt_C": 23,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-19T01:00",
+      "estimatedWbgt_C": 23,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-19T02:00",
+      "estimatedWbgt_C": 22.8,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-19T03:00",
+      "estimatedWbgt_C": 22.6,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-19T04:00",
+      "estimatedWbgt_C": 22.4,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-19T05:00",
+      "estimatedWbgt_C": 22.5,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-19T06:00",
+      "estimatedWbgt_C": 23,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-19T07:00",
+      "estimatedWbgt_C": 23.7,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-19T08:00",
+      "estimatedWbgt_C": 24.5,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-19T09:00",
+      "estimatedWbgt_C": 25.4,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-19T10:00",
+      "estimatedWbgt_C": 26.4,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-19T11:00",
+      "estimatedWbgt_C": 27.5,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-19T12:00",
+      "estimatedWbgt_C": 28.5,
+      "riskBand": "orange"
+    },
+    {
+      "timeLocal": "2026-07-19T13:00",
+      "estimatedWbgt_C": 30,
+      "riskBand": "red"
+    },
+    {
+      "timeLocal": "2026-07-19T14:00",
+      "estimatedWbgt_C": 30.5,
+      "riskBand": "red"
+    },
+    {
+      "timeLocal": "2026-07-19T15:00",
+      "estimatedWbgt_C": 30.2,
+      "riskBand": "red"
+    },
+    {
+      "timeLocal": "2026-07-19T16:00",
+      "estimatedWbgt_C": 29,
+      "riskBand": "orange"
+    },
+    {
+      "timeLocal": "2026-07-19T17:00",
+      "estimatedWbgt_C": 27.8,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-19T18:00",
+      "estimatedWbgt_C": 26.5,
+      "riskBand": "yellow"
+    },
+    {
+      "timeLocal": "2026-07-19T19:00",
+      "estimatedWbgt_C": 25.5,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-19T20:00",
+      "estimatedWbgt_C": 25,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-19T21:00",
+      "estimatedWbgt_C": 24.5,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-19T22:00",
+      "estimatedWbgt_C": 24,
+      "riskBand": "green"
+    },
+    {
+      "timeLocal": "2026-07-19T23:00",
+      "estimatedWbgt_C": 23.5,
+      "riskBand": "green"
+    }
+  ],
+  "shifts": {
+    "baseline": {
+      "startLocal": "11:00",
+      "endLocal": "16:00",
+      "highRiskHours": 3,
+      "unavailableHours": 0,
+      "guidance": "Demo guidance: Plan shaded rest breaks during the hottest part of the shift."
+    },
+    "earlier": {
+      "startLocal": "06:00",
+      "endLocal": "11:00",
+      "highRiskHours": 0,
+      "unavailableHours": 0,
+      "guidance": "Demo guidance: Morning shift has fewer high-risk hours. Keep scheduled shaded rest breaks."
+    }
+  },
+  "alert": {
+    "startLocal": "2026-07-14T13:00",
+    "endLocal": "2026-07-14T16:00",
+    "peakEstimatedWbgt_C": 31.5,
+    "message": "Demo data: Estimated WBGT peaks at 31.5 °C between 13:00 and 16:00 on July 14."
+  }
+}
