@@ -142,6 +142,7 @@ input:focus, select:focus { border-color: #6c967c; box-shadow: 0 0 0 3px #6c967c
 .legend span { display: inline-flex; align-items: center; gap: 4px; }
 .legend i { width: 7px; height: 7px; display: inline-block; border-radius: 2px; }
 .green { background: var(--risk-green); }.yellow { background: var(--risk-yellow); }.orange { background: var(--risk-orange); }.red { background: var(--risk-red); }.black { background: var(--risk-black); }
+.gray { background: #9ca69c; }
 .week-strip { margin: 0 0 18px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; }
 .week-day { min-width: 0; padding: 9px 9px 8px; border: 1px solid #e7ebe4; border-radius: 9px; background: #fbfcfa; text-align: left; cursor: pointer; transition: border .16s, background .16s, transform .16s; }
 .week-day:hover { transform: translateY(-1px); border-color: #bdcdbb; }
@@ -156,6 +157,7 @@ input:focus, select:focus { border-color: #6c967c; box-shadow: 0 0 0 3px #6c967c
 .hour { min-width: 1px; border-radius: 2px; background: #e9ede6; cursor: help; transition: filter .12s, transform .12s; }
 .hour:hover, .hour:focus-visible { z-index: 1; outline: 1px solid #3a5543; filter: saturate(1.2); transform: scale(1.16); }
 .hour.green { background: #a9c78e; }.hour.yellow { background: #edd681; }.hour.orange { background: #e9a45b; }.hour.red { background: #d97764; }.hour.black { background: #693a43; }
+.hour.gray { background: #aab2aa; }
 .hour.unavailable { background: repeating-linear-gradient(135deg, #e3e8e1, #e3e8e1 2px, #fafbf8 2px, #fafbf8 4px); }
 .day-labels { margin: 8px 0 0 52px; display: grid; grid-template-columns: repeat(7, 1fr); color: #718078; font: 9px 'DM Mono'; }
 .day-labels span { padding-left: 5px; border-left: 1px solid var(--line); text-align: left; }
