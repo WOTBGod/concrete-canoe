@@ -5,11 +5,15 @@ from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
+from .tls import weather_tls_context
+
 GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1"
 
 
 def _geocode(path, params):
-    with urlopen(f"{GEOCODING_URL}/{path}?{urlencode(params)}", timeout=15) as response:
+    with urlopen(
+        f"{GEOCODING_URL}/{path}?{urlencode(params)}", timeout=15, context=weather_tls_context()
+    ) as response:
         return json.load(response)
 
 

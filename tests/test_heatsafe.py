@@ -1,12 +1,13 @@
 import io
 import json
+import ssl
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
-from heatsafe import forecast
+from heatsafe import forecast, tls
 from heatsafe.shift_risk import count_shift_risk
 from heatsafe.wbgt import estimate_outdoor_wbgt_C, outdoor_wbgt_C
 
@@ -14,7 +15,9 @@ from heatsafe.wbgt import estimate_outdoor_wbgt_C, outdoor_wbgt_C
 def test_forecast_maps_open_meteo_fields(monkeypatch):
     location = {"label": "Dhaka", "latitude_deg": 23.81, "longitude_deg": 90.41, "timeZone": "Asia/Dhaka"}
 
-    def open_forecast(url, *, timeout):
+    def open_forecast(url, *, timeout, context):
+        assert context.check_hostname
+        assert context.verify_mode == ssl.CERT_REQUIRED
         query = parse_qs(urlsplit(url).query)
         assert query["wind_speed_unit"] == ["ms"]
         assert query["timezone"] == ["Asia/Dhaka"]
@@ -43,7 +46,7 @@ def test_forecast_maps_open_meteo_fields(monkeypatch):
 
 
 def test_forecast_reports_http_errors(monkeypatch):
-    def fail(url, *, timeout):
+    def fail(url, *, timeout, context):
         raise HTTPError(url, 503, "Unavailable", None, None)
 
     monkeypatch.setattr(forecast, "urlopen", fail)
@@ -87,3 +90,26 @@ def test_wbgt_estimator_matches_liljegren_reference(
     }
     assert estimate_outdoor_wbgt_C(hour) == pytest.approx(reference_C, abs=0.03)
     assert estimate_outdoor_wbgt_C({**hour, "surfacePressure_hPa": None}) is None
+
+
+def test_macos_tls_loads_system_bundle_and_respects_override(monkeypatch, tmp_path):
+    bundle = tmp_path / "cert.pem"
+    bundle.touch()
+    loaded = []
+
+    class Context:
+        def load_verify_locations(self, *, cafile):
+            loaded.append(cafile)
+
+    monkeypatch.setattr(tls.sys, "platform", "darwin")
+    monkeypatch.setattr(tls, "MACOS_CA_BUNDLE", bundle)
+    monkeypatch.setattr(tls.ssl, "create_default_context", Context)
+    monkeypatch.delenv("SSL_CERT_FILE", raising=False)
+    monkeypatch.delenv("SSL_CERT_DIR", raising=False)
+
+    tls.weather_tls_context()
+    assert loaded == [str(bundle)]
+
+    monkeypatch.setenv("SSL_CERT_FILE", "/custom/cert.pem")
+    tls.weather_tls_context()
+    assert loaded == [str(bundle)]

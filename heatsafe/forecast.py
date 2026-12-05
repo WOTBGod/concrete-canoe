@@ -6,6 +6,8 @@ from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
+from .tls import weather_tls_context
+
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 HOURLY_FIELDS = {
     "temperature_2m": "airTemp_C",
@@ -38,7 +40,9 @@ def get_forecast(location):
         "hourly": ",".join(HOURLY_FIELDS),
     })
     try:
-        with urlopen(f"{FORECAST_URL}?{query}", timeout=15) as response:
+        with urlopen(
+            f"{FORECAST_URL}?{query}", timeout=15, context=weather_tls_context()
+        ) as response:
             hourly = json.load(response).get("hourly")
     except HTTPError as error:
         raise RuntimeError(f"Open-Meteo forecast request failed (HTTP {error.code}).") from error
