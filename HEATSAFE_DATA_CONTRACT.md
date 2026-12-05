@@ -9,12 +9,11 @@ modules requires a separate integration layer.
 
 ## Functions
 
-The modules implement forecast fetching, WBGT estimation, heat screening, shift counting, and plan assembly.
-Location search is a planned interface.
+The modules implement forecast fetching, WBGT estimation, heat screening, shift counting, plan assembly, and location search.
 
 | Function | Input | Return value |
 | --- | --- | --- |
-| `search_locations(query)` | A city name string | An array of location objects. An empty array means no matches. |
+| `search_locations(query)` | A city name string | An array of location objects with a numeric `locationId` for each result. An empty array means no matches. |
 | `get_forecast(location)` | A location object | A forecast with the location, source, and hourly weather. |
 | `build_plan(forecast, settings)` | The forecast and the current crew settings | A plan object. This function works synchronously and needs no network. |
 
@@ -129,12 +128,21 @@ Run `./.venv/bin/python -m heatsafe.api` from the repository root. React can
 request `GET http://127.0.0.1:8000/api/plan` from Vite on port 5173 using
 either `localhost` or `127.0.0.1`.
 
-The endpoint serves Dhaka and accepts optional query parameters `workload`,
+Search with `GET http://127.0.0.1:8000/api/locations?q=Berlin`. The response
+is an array of results with `locationId`, `label`, `latitude_deg`,
+`longitude_deg`, and `timeZone`. Use the label for display and pass the
+selected result's ID to `GET /api/plan?locationId=2950159`. Search inputs
+shorter than two characters and searches without matches return an empty
+array. Location data comes from [Open-Meteo Geocoding (GeoNames)](https://open-meteo.com/en/docs/geocoding-api).
+
+The plan endpoint defaults to Dhaka when `locationId` is omitted. It also
+accepts optional query parameters `workload`,
 `acclimatisation`, `selectedShift`, and `dateLocal`. It defaults to heavy
 work, a mixed crew, the baseline shift, and the first local forecast date. It
 compares 11:00–16:00 with 06:00–11:00. For example,
 `/api/plan?workload=light&selectedShift=earlier` returns the full plan object.
 
 A successful response uses the plan shape above. An invalid query returns
-HTTP 400, and a forecast outage returns HTTP 502. Both have a JSON `error`
+HTTP 400, an unknown location ID returns HTTP 404, and an upstream outage
+returns HTTP 502. All have a JSON `error`
 string. The frontend can use its bundled demo fixture during an outage.

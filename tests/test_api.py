@@ -58,3 +58,40 @@ def test_endpoint_reports_bad_query_and_forecast_outage(monkeypatch):
         headers, body = request_plan(path)
         assert headers.startswith(f"HTTP/1.0 {status} ")
         assert body["error"]
+
+
+def test_search_and_selected_city_plan(monkeypatch):
+    berlin = {"label": "Berlin, Germany", "latitude_deg": 52.52,
+              "longitude_deg": 13.41, "timeZone": "Europe/Berlin"}
+
+    def search(query):
+        assert query == "Berlin"
+        return [{"locationId": 2950159, **berlin}]
+
+    def lookup(location_id):
+        assert location_id == 2950159
+        return berlin
+
+    def fetch(location):
+        assert location == berlin
+        return {"location": location, "source": "live", "hours": [{"timeLocal": "2026-12-05T00:00"}]}
+
+    monkeypatch.setattr(api, "search_locations", search)
+    monkeypatch.setattr(api, "get_location", lookup)
+    monkeypatch.setattr(api, "get_forecast", fetch)
+    headers, locations = request_plan("/api/locations?q=Berlin")
+    assert headers.startswith("HTTP/1.0 200 ")
+    assert locations == [{"locationId": 2950159, **berlin}]
+    headers, plan = request_plan(f"/api/plan?locationId={locations[0]['locationId']}")
+    assert headers.startswith("HTTP/1.0 200 ")
+    assert plan["location"] == berlin
+    assert plan["dateLocal"] == "2026-12-05"
+    assert plan["shifts"]["baseline"]["guidance"] is None
+
+
+def test_invalid_and_unknown_location_ids(monkeypatch):
+    monkeypatch.setattr(api, "get_location", lambda location_id: None)
+    for location_id, code in (("invalid", 400), ("123", 404)):
+        headers, body = request_plan(f"/api/plan?locationId={location_id}")
+        assert headers.startswith(f"HTTP/1.0 {code} ")
+        assert body["error"]

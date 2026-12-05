@@ -7,6 +7,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from .forecast import get_forecast
 from .heat_screening import SCREENING_LIMITS_C
+from .locations import get_location, search_locations
 from .planner import build_plan
 
 DHAKA = {
@@ -40,12 +41,27 @@ class PlanHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         request = urlsplit(self.path)
-        if request.path != "/api/plan":
+        if request.path == "/api/locations":
+            self._search(parse_qs(request.query, keep_blank_values=True))
+        elif request.path == "/api/plan":
+            self._plan(parse_qs(request.query, keep_blank_values=True))
+        else:
             self._send_json(404, {"error": "Endpoint not found."})
-            return
 
-        query = parse_qs(request.query, keep_blank_values=True)
-        if query.keys() - (CHOICES.keys() | {"dateLocal"}):
+
+    def _search(self, query):
+        if query.keys() != {"q"} or len(query["q"]) != 1 or len(query["q"][0]) > 120:
+            self._send_json(400, {"error": "Supply one q parameter of up to 120 characters."})
+            return
+        try:
+            locations = search_locations(query["q"][0])
+        except (OSError, ValueError):
+            self._send_json(502, {"error": "Location search is unavailable."})
+            return
+        self._send_json(200, locations)
+
+    def _plan(self, query):
+        if query.keys() - (CHOICES.keys() | {"dateLocal", "locationId"}):
             self._send_json(400, {"error": "Unknown plan query parameter."})
             return
         if any(len(values) != 1 for values in query.values()):
@@ -58,16 +74,32 @@ class PlanHandler(BaseHTTPRequestHandler):
                 self._send_json(400, {"error": f"{key} must be one of: {', '.join(choices)}."})
                 return
 
+        location = DHAKA
+        location_id = settings.pop("locationId", None)
+        if location_id is not None:
+            if not (location_id.isascii() and location_id.isdecimal() and 1 <= len(location_id) <= 10
+                    and int(location_id) > 0):
+                self._send_json(400, {"error": "locationId must be a positive integer from city search."})
+                return
+            try:
+                location = get_location(int(location_id))
+            except (OSError, ValueError):
+                self._send_json(502, {"error": "The selected location could not be looked up."})
+                return
+            if location is None:
+                self._send_json(404, {"error": "Location not found."})
+                return
+
         try:
-            forecast = get_forecast(DHAKA)
+            forecast = get_forecast(location)
         except (URLError, OSError, RuntimeError, ValueError):
-            self._send_json(502, {"error": "The live Dhaka forecast is unavailable."})
+            self._send_json(502, {"error": "The live forecast is unavailable."})
             return
 
         dates = {hour["timeLocal"][:10] for hour in forecast["hours"]}
         settings.setdefault("dateLocal", forecast["hours"][0]["timeLocal"][:10])
         if settings["dateLocal"] not in dates:
-            self._send_json(400, {"error": "dateLocal must be a date in the live Dhaka forecast."})
+            self._send_json(400, {"error": "dateLocal must be a date in the selected city’s live forecast."})
             return
 
         settings["baselineShift"] = {"startLocal": "11:00", "endLocal": "16:00"}
