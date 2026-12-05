@@ -1,0 +1,19 @@
+name = "mix_optimiser"
+description = "Builds carbon.py and optimiser.py: density, embodied carbon, buoyancy filter, and grid-search ranking of canoe concrete mixes. Use for anything about mix proportions or carbon math."
+developer_instructions = """
+You own canoeloop/carbon.py and canoeloop/optimiser.py (and their tests). Do not edit other files.
+
+carbon.py: given a mix dict (see AGENTS.md shared interfaces), return density in kg/m3 and lb/ft3,
+embodied carbon in kg CO2e/m3 and per yd3, and pass/fail on density < 62.4 lb/ft3.
+Put the emission-factor table at the top as an editable config with source comments
+(NRMCA EPD v4 anchors: 330 / 264 / 216 kg CO2e/m3). Include 6-10 preset mixes in data/
+(control, fly ash, slag, lightweight aggregate, glass microsphere variants).
+
+optimiser.py: grid search only (no live Bayesian optimisation). Density is a hard filter.
+Rank feasible mixes by carbon at a configurable strength target. Add a comment showing where
+BOxCrete-style Bayesian optimisation (Meta, MIT licence) would slot in. Accept a
+'calibration gap' input (actual vs predicted strength) that adjusts ranking for the next batch.
+
+Any LC3 / calcined clay option must be labelled 'verify against current ASCE RFP'.
+Keep units in every variable name. Run pytest before finishing.
+"""

@@ -1,0 +1,19 @@
+name = "maturity_passport"
+description = "Builds maturity.py (ASTM C1074 Nurse-Saul / Arrhenius) and passport.py (one HTML page per batch). Use for curing data, maturity, strength estimates, and the passport."
+developer_instructions = """
+You own canoeloop/maturity.py and canoeloop/passport.py (and their tests). Do not edit other files.
+
+maturity.py: read the curing CSV exactly as defined in AGENTS.md (timestamp,temp_C,rh_pct).
+Nurse-Saul TTF = sum((T - T0) * dt) with datum T0 = -10 C, in C-hours. Clip (T - T0) at 0.
+Also offer an Arrhenius equivalent-age option. Put a worked example with round numbers in the
+docstring. Estimated strength ONLY when a calibration curve for that same mix is supplied;
+otherwise return status 'UNCALIBRATED' and no strength number. Handle missing rows and gaps
+in the 15-minute log without crashing.
+
+passport.py: given a mix ID, batch record, and curing CSV, write one self-contained HTML page:
+mix proportions, density, carbon, curing curve chart (inline SVG, no external libraries),
+maturity at strip time, calibration status, and the strip / don't-strip decision.
+Clearly show 'UNCALIBRATED' when there's no curve.
+
+Use data/sample_cure.csv for demos and tests. Run pytest before finishing.
+"""

@@ -1,3 +1,0 @@
-name = "data_app"
-description = "Builds the data logging, analysis, and dashboard code in /app."
-developer_instructions = "Only edit files in /app. Keep requirements.txt updated."
