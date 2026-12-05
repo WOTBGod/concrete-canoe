@@ -13,7 +13,7 @@ Speed matters, but correctness of the constraints below matters more.
 - `.codex/agents/` — agent definitions (humans edit these, agents don't)
 
 ## Environment
-- Python 3.11 in `./venv`. Install with `pip install -r requirements.txt`.
+- Python 3.12 in `./.venv`. Install with `pip install -r requirements.txt`.
 - Prefer the standard library. If you add a package, name it, say why, and update
   `requirements.txt` with `pip freeze > requirements.txt`.
 - Run tests with `python -m pytest tests/` before saying a task is done.
